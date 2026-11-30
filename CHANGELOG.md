@@ -36,8 +36,16 @@
 
 ### Security
 
-- 无本次直接的安全修复；继承 `v1.5.0-stable.7` 前端的安全维护状态（相对 `v1.5.0-stable.6` 无新增
-  依赖变更，Web 侧生产依赖审计 0 漏洞）。
+- **2026-11 Go 与核心依赖安全修复（GO-2026-6859 / GO-2026-6865 / GO-2026-6278）**：
+  - Go 最低构建版本及全部 CI / 发布工具链从 `1.26.10` 更新为 `1.26.11`，修复 `net/http` 在 HTTP/1
+    `MaxBytesReader` 超限时的 header 竞态崩溃（`GO-2026-6859` / `CVE-2026-97054`）。
+  - `github.com/klauspost/compress` 从 `v1.17.11` 升至 `v1.20.2`，修复两块帧 panic（`GO-2026-6865` /
+    `CVE-2026-116591`，涉及指标 t-digest zstd 编解码）。
+  - `github.com/gorilla/websocket` 从 `v1.5.3` 升至 `v1.5.4-0.20240701034025-d67f41855da4`，使用
+    `crypto/rand` 生成 WebSocket mask key（`GO-2026-6278`）。
+  - Compatibility：无 Server API、数据库 Schema、Agent v2 协议、配置格式或 Docker 部署方式变更；
+    随包主题与内嵌前端资产不变。
+- 继承 `v1.5.0-stable.7` 前端的安全维护状态（相对 `v1.5.0-stable.6` 无新增依赖变更，Web 侧生产依赖审计 0 漏洞）。
 
 ### Compatibility
 
