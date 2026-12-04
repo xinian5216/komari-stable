@@ -12,11 +12,11 @@
         "en": "Automatically update Cloudflare DNS records from the public IP reported by a Komari node, providing dynamic DNS."
       },
       "author": "穿云箭",
-      "version": "0.1.5-stable.1",
+      "version": "0.1.6-stable.1",
       "komari": ">=1.4.0",
       "url": "https://github.com/xinian5216/komari-ddns-stable",
-      "download": "https://github.com/xinian5216/komari-ddns-stable/releases/download/v0.1.5-stable.1/cf-ddns-0.1.5-stable.1.zip",
-      "sha256": "246d8cb7d35616ab811f54e621bd6dd4f6b4635166d886e50ff6d3b69b8841ed"
+      "download": "https://github.com/xinian5216/komari-ddns-stable/releases/download/v0.1.6-stable.1/cf-ddns-0.1.6-stable.1.zip",
+      "sha256": "f7e300176f52227bacedc779c82efee4b797d558421d4e609369f558fab4fb0c"
     },
     {
       "name": {
@@ -29,11 +29,11 @@
         "en": "Passkey sign-in for Komari. After installation, open the Account page to add and enable a Passkey. Requires Komari >=1.4.3."
       },
       "author": "Akizon77",
-      "version": "0.1.16-stable.1",
+      "version": "0.1.17-stable.1",
       "komari": ">=1.4.3",
       "url": "https://github.com/xinian5216/komari-passkey-stable",
-      "download": "https://github.com/xinian5216/komari-passkey-stable/releases/download/v0.1.16-stable.1/komari-passkey-0.1.16-stable.1.zip",
-      "sha256": "75c8f19e287ee8e5beeb9d6fb3899206a2bde46a0f19414332b9585e169fc3b3"
+      "download": "https://github.com/xinian5216/komari-passkey-stable/releases/download/v0.1.17-stable.1/komari-passkey-0.1.17-stable.1.zip",
+      "sha256": "225ee24e9b4bcb0b56778e250d007cc3a1af0d9471ee4c57538a96928ce81850"
     }
   ]
 }
