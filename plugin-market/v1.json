@@ -29,11 +29,11 @@
         "en": "Passkey sign-in for Komari. After installation, open the Account page to add and enable a Passkey. Requires Komari >=1.4.3."
       },
       "author": "Akizon77",
-      "version": "0.1.15-stable.1",
+      "version": "0.1.16-stable.1",
       "komari": ">=1.4.3",
       "url": "https://github.com/xinian5216/komari-passkey-stable",
-      "download": "https://github.com/xinian5216/komari-passkey-stable/releases/download/v0.1.15-stable.1/komari-passkey-0.1.15-stable.1.zip",
-      "sha256": "470206b8751a67206d625873775f46c2f9c4e04c8748ac4424f988a22a684343"
+      "download": "https://github.com/xinian5216/komari-passkey-stable/releases/download/v0.1.16-stable.1/komari-passkey-0.1.16-stable.1.zip",
+      "sha256": "75c8f19e287ee8e5beeb9d6fb3899206a2bde46a0f19414332b9585e169fc3b3"
     }
   ]
 }
