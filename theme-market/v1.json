@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "themes": [
+    {
+      "name": {
+        "zh-CN": "Komari Next（Stable）",
+        "en": "Komari Next Stable"
+      },
+      "short": "next",
+      "description": {
+        "zh-CN": "现代风格 Komari 监控主题，支持多种配色、卡片布局、地图视图与 Passkey 登录兼容。由 Komari Stable 独立维护。",
+        "en": "Modern Komari theme with multiple layouts, color schemes, map views, and Passkey sign-in compatibility. Independently maintained by Komari Stable."
+      },
+      "version": "1.4.19-stable.8",
+      "author": "tonyliuzj",
+      "url": "https://github.com/xinian5216/komari-next-stable",
+      "preview": "https://raw.githubusercontent.com/xinian5216/komari-next-stable/v1.4.19-stable.8/preview.png",
+      "download": "https://github.com/xinian5216/komari-next-stable/releases/download/v1.4.19-stable.8/dist-release.zip",
+      "sha256": "d70e6a88e5a13ee36744549992a74719ad26a2de813b7ab40c02391fb46030c5"
+    }
+  ]
+}
