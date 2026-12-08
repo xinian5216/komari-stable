@@ -22,7 +22,7 @@ https://raw.githubusercontent.com/xinian5216/komari-stable/stable/theme-market/v
 
 ## 收录与更新规则
 
-- 收录新主题前，必须先确认上游仓库具备明确、兼容再分发的开源协议（如 MIT / Apache-2.0），并审核上游代码差异与插件/安全兼容性。
+- 收录新主题时保留原作者署名与上游仓库链接；上游有明确开源协议则原样保留，无显式协议文件时不自行杜撰许可证；上线前核对与 Komari Stable 及插件（如 Passkey）的兼容性。
 - 在各主题仓库完成构建、回归测试与安全/密钥扫描并发布不可变 tag（资产名为 `dist-release.zip`）后，确认实际 SHA-256 与预览图链接，再更新本目录。
 - 禁止指向 `main`、`latest` 或未经检查的临时包；已发布 tag 和资产不得覆盖。
 
