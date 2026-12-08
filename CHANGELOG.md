@@ -47,6 +47,11 @@
     随包主题与内嵌前端资产不变。
 - 继承 `v1.5.0-stable.7` 前端的安全维护状态（相对 `v1.5.0-stable.6` 无新增依赖变更，Web 侧生产依赖审计 0 漏洞）。
 
+### Changed
+
+- **新增可选的稳定主题目录**：`theme-market/`（`v1.json`、校验脚本与独立 workflow）作为可选安装源发布
+  （首发收录 `komari-next-stable@v1.4.19-stable.8`），不改变 Server 运行时行为，不自动安装或替换任何站点主题。
+
 ### Compatibility
 
 - 无 Server API、数据库 Schema、Agent v2 协议、配置格式或 Docker 部署方式变更。
