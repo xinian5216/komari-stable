@@ -4,8 +4,8 @@ name: Komari Stable CI
 # 与上游 build.yml 的区别：
 #   1) 上游 CI 从不运行 go test —— 这里把测试作为必过项；
 #   2) 前端 ref 固定（不跟随会漂移的默认分支）；
-#   3) Go 版本显式固定（上游写死 1.23，与 go.mod 的 1.26.11 不一致）；
-#   4) 新增 go vet 与 govulncheck。
+#   3) Go 版本显式固定（上游写死 1.23，与 go.mod 的 1.26.11 不一致）。
+# 漏洞扫描（govulncheck + CodeQL）由 security-scan.yml 的 security-gate 统一承担。
 
 on:
   pull_request:
@@ -116,25 +116,6 @@ jobs:
           fi
           echo "OK: worktree clean and no theme runtime files were created"
 
-  vuln:
-    needs: prepare-assets
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: ./.github/actions/restore-assets
-        with:
-          artifact-name: ${{ env.ASSETS_ARTIFACT }}
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
-        with:
-          go-version: ${{ env.GO_VERSION }}
-          cache: true
-      - name: govulncheck
-        run: |
-          go install golang.org/x/vuln/cmd/govulncheck@${{ env.GOVULNCHECK_VERSION }}
-          govulncheck ./...
-          # 说明：出现"代码可达"漏洞时该步骤失败——这正是希望被看到的结果；
-          # 修复以独立的 security:/build: 提交进入，不在本 job 内自动升级依赖。
-
   build:
     needs: prepare-assets
     strategy:
@@ -190,7 +171,7 @@ jobs:
     name: required-gate
     if: ${{ always() }}
     needs:
-      [anonymous-e2e, migration-e2e, bundled-theme-e2e, agent-index, prepare-assets, test, vuln, build]
+      [anonymous-e2e, migration-e2e, bundled-theme-e2e, agent-index, prepare-assets, test, build]
     runs-on: ubuntu-latest
     steps:
       - name: Require every stable CI gate
@@ -201,5 +182,4 @@ jobs:
           test "${{ needs.bundled-theme-e2e.result }}" = success
           test "${{ needs.prepare-assets.result }}" = success
           test "${{ needs.test.result }}" = success
-          test "${{ needs.vuln.result }}" = success
           test "${{ needs.build.result }}" = success
