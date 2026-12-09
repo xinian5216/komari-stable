@@ -50,7 +50,8 @@
 ### Changed
 
 - **新增可选的稳定主题目录**：`theme-market/`（`v1.json`、校验脚本与独立 workflow）作为可选安装源发布
-  （首发收录 `komari-next-stable@v1.4.19-stable.8`），不改变 Server 运行时行为，不自动安装或替换任何站点主题。
+  （已收录 `komari-next-stable@v1.4.19-stable.8` 与 `komari-theme-lumina-stable@v1.1.6-stable.1`），
+  不改变 Server 运行时行为，不自动安装或替换任何站点主题。
 
 ### Compatibility
 

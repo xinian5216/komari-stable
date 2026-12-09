@@ -11,6 +11,7 @@ https://raw.githubusercontent.com/xinian5216/komari-stable/stable/theme-market/v
 | 主题 | 独立维护仓库 | 主题标识 |
 | --- | --- | --- |
 | Komari Next（Stable） | [komari-next-stable](https://github.com/xinian5216/komari-next-stable) | `next` |
+| Lumina（Stable） | [komari-theme-lumina-stable](https://github.com/xinian5216/komari-theme-lumina-stable) | `Lumina` |
 
 作者署名保留为原作者。此源由 xinian5216 独立维护，不属于官方主题市场。
 
