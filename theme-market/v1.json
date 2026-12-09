@@ -17,6 +17,23 @@
       "preview": "https://raw.githubusercontent.com/xinian5216/komari-next-stable/v1.4.19-stable.8/preview.png",
       "download": "https://github.com/xinian5216/komari-next-stable/releases/download/v1.4.19-stable.8/dist-release.zip",
       "sha256": "d70e6a88e5a13ee36744549992a74719ad26a2de813b7ab40c02391fb46030c5"
+    },
+    {
+      "name": {
+        "zh-CN": "Lumina（Stable）",
+        "en": "Lumina Stable"
+      },
+      "short": "Lumina",
+      "description": {
+        "zh-CN": "高信息密度与卡片流式布局的 Komari 监控主题，支持前端主题设置面板与后台侧边栏直达。由 Komari Stable 独立维护。",
+        "en": "High-density card-based Komari theme with built-in settings view and Admin sidebar shortcut. Independently maintained by Komari Stable."
+      },
+      "version": "1.1.6-stable.1",
+      "author": "shark & codex",
+      "url": "https://github.com/xinian5216/komari-theme-lumina-stable",
+      "preview": "https://raw.githubusercontent.com/xinian5216/komari-theme-lumina-stable/v1.1.6-stable.1/preview.png",
+      "download": "https://github.com/xinian5216/komari-theme-lumina-stable/releases/download/v1.1.6-stable.1/dist-release.zip",
+      "sha256": "4a2bc3ec74fe9a4aa35d2e10745ffba54244b8deda7b5efad8ba4889ef65b35c"
     }
   ]
 }

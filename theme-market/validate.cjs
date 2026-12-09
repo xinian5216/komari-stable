@@ -6,7 +6,10 @@ const { spawnSync } = require('node:child_process');
 const assert = require('node:assert/strict');
 
 const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, 'v1.json'), 'utf8'));
-const expected = new Map([['next', 'komari-next-stable']]);
+const expected = new Map([
+  ['next', 'komari-next-stable'],
+  ['Lumina', 'komari-theme-lumina-stable'],
+]);
 
 assert.equal(catalog.schema, 1, 'Unexpected catalog schema');
 assert(Array.isArray(catalog.themes), 'themes must be an array');
