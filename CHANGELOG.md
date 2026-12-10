@@ -12,6 +12,28 @@
 
 ---
 
+## 1.5.0-stable.14 — 已发布（2026-12-10）
+
+### Fixed & Changed
+
+- **内嵌默认前端更新到 `komari-web-stable@v1.5.0-stable.8`**（`3649f44fd9b9b0132534d200e000953d944c8787`，不可变 tag）：
+  包含 `-stable.N` 市场更新版本比较修复（`komari-web-stable#39`）及生产/构建依赖安全更新（`cross-spawn`、`react-router`、`i18next`、`vite`、`terser` 等，生产依赖审计 0 漏洞）。
+- **随包首选主题更新到 `komari-next-stable@v1.4.19-stable.9`**（`93e5f6c49278cab55fdc234389736876e98c07c6`，不可变 tag，SHA-256 `f4ae088e404e5da4aca87a7047c306442d712e01e8208f57215e6787053c64aa`）：
+  将首页节点卡片延迟图表弹窗升级为居中 `Dialog` + 固定联动多列数据/图例面板，解决多线路被 Tooltip 遮挡与裁切问题；同步升级 `next` 至 `16.5.1`、`i18next`、`cross-spawn` 等安全依赖（`npm audit` 0 漏洞）。
+- **同步可选主题市场目录（`theme-market/v1.json`）与插件市场目录（`plugin-market/v1.json`）**：
+  - `next` 更新至 `1.4.19-stable.9`，`Lumina` 更新至 `1.1.6-stable.2`（`4941dbb694d76388189463c6303b84b6c07c5a005394f10d040aff334e1e2e5c`，含非破坏性依赖安全修复）。
+  - 包含 `v1.5.0-stable.13` 之后已合入的 `cf-ddns@v0.1.6-stable.1` 与 `komari-passkey@v0.1.17-stable.1` 插件市场更新。
+
+### Compatibility
+
+- 无 Server API、数据库 Schema、Agent v2 协议、配置格式或 Docker 部署方式变更。
+- `/admin`、`/manage`、`/install`、`/database-recovery` 继续避开 Workbox navigation fallback；`/terminal` 继续返回 `410 Gone`。
+- 既有实例不会被自动覆盖；运行中的面板需要管理员显式升级。仅发布不可变 Docker 版本标签 `v1.5.0-stable.14`。
+
+### Upgrade & Rollback
+
+- 升级前备份 data 目录；裸机校验 `SHA256SUMS` 后替换二进制，Docker 改为 `ghcr.io/xinian5216/komari-stable:v1.5.0-stable.14` 重建容器。回滚仅需换回 `v1.5.0-stable.13` 二进制或不可变 Docker 标签。
+
 ## Unreleased
 
 ### Fixed
