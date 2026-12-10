@@ -11,12 +11,12 @@
         "zh-CN": "现代风格 Komari 监控主题，支持多种配色、卡片布局、地图视图与 Passkey 登录兼容。由 Komari Stable 独立维护。",
         "en": "Modern Komari theme with multiple layouts, color schemes, map views, and Passkey sign-in compatibility. Independently maintained by Komari Stable."
       },
-      "version": "1.4.19-stable.9",
+      "version": "1.4.19-stable.10",
       "author": "tonyliuzj",
       "url": "https://github.com/xinian5216/komari-next-stable",
-      "preview": "https://raw.githubusercontent.com/xinian5216/komari-next-stable/v1.4.19-stable.9/preview.png",
-      "download": "https://github.com/xinian5216/komari-next-stable/releases/download/v1.4.19-stable.9/dist-release.zip",
-      "sha256": "f4ae088e404e5da4aca87a7047c306442d712e01e8208f57215e6787053c64aa"
+      "preview": "https://raw.githubusercontent.com/xinian5216/komari-next-stable/v1.4.19-stable.10/preview.png",
+      "download": "https://github.com/xinian5216/komari-next-stable/releases/download/v1.4.19-stable.10/dist-release.zip",
+      "sha256": "daa186c2633dea90c21892f440f974e547f573f4c14095555e12d4a3d25012ff"
     },
     {
       "name": {
