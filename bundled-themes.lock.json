@@ -20,13 +20,13 @@
     "bundled_preferred_theme": {
       "role": "bundled preferred frontend theme, seeded into data/theme/next for fresh installations only",
       "repository": "xinian5216/komari-next-stable",
-      "tag": "v1.4.19-stable.9",
-      "commit": "93e5f6c49278cab55fdc234389736876e98c07c6",
+      "tag": "v1.4.19-stable.10",
+      "commit": "f3c93c15cb56cfeba9266d1caefc5a4530d5dc51",
       "asset": "dist-release.zip",
-      "asset_url": "https://github.com/xinian5216/komari-next-stable/releases/download/v1.4.19-stable.9/dist-release.zip",
-      "sha256": "f4ae088e404e5da4aca87a7047c306442d712e01e8208f57215e6787053c64aa",
+      "asset_url": "https://github.com/xinian5216/komari-next-stable/releases/download/v1.4.19-stable.10/dist-release.zip",
+      "sha256": "daa186c2633dea90c21892f440f974e547f573f4c14095555e12d4a3d25012ff",
       "theme_short": "next",
-      "theme_version": "1.4.19-stable.9",
+      "theme_version": "1.4.19-stable.10",
       "outputs": [
         "web/public/bundledTheme/next.zip"
       ]

@@ -12,6 +12,13 @@
 
 ---
 
+## Unreleased
+
+### Fixed & Changed
+
+- **随包首选主题及主题市场目录同步到 `komari-next-stable@v1.4.19-stable.10`**（`f3c93c15cb56cfeba9266d1caefc5a4530d5dc51`，不可变 tag，SHA-256 `daa186c2633dea90c21892f440f974e547f573f4c14095555e12d4a3d25012ff`）：
+  同步更新 `bundled-themes.lock.json` 与 `theme-market/v1.json`。`v1.4.19-stable.10` 优化了首页延迟弹窗与图表过渡动画，消除 Tailwind v4 与 `tw-animate-css` 的位移冲突及背景深灰闪烁，增加按压预取、同步缓存与等高骨架屏过渡。
+
 ## 1.5.0-stable.14 — 已发布（2026-12-10）
 
 ### Fixed & Changed
