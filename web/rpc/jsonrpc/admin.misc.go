@@ -2,6 +2,7 @@ package jsonrpc
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"math"
@@ -146,6 +147,9 @@ func adminEditSettings(ctx context.Context, req *rpc.JsonRpcRequest) (any, *rpc.
 	if err := validateMetricRollupSettingChanges(cfg); err != nil {
 		return nil, rpc.MakeError(rpc.InvalidParams, err.Error(), nil)
 	}
+	if err := validateOfflineNotificationDefaultSettings(cfg); err != nil {
+		return nil, rpc.MakeError(rpc.InvalidParams, err.Error(), nil)
+	}
 
 	// 若本次修改涉及 metrics 数据库配置，则在落库前先用「当前配置 + 本次改动」
 	// 合并出的目标配置做一次连接测试。metric store 始终启用，只要触及 metrics
@@ -285,6 +289,22 @@ func validateMetricRollupSettingChanges(cfg map[string]interface{}) error {
 	return nil
 }
 
+func validateOfflineNotificationDefaultSettings(cfg map[string]interface{}) error {
+	if value, ok := cfg[config.OfflineNotificationDefaultOnKey]; ok {
+		if _, isBool := value.(bool); !isBool {
+			return fmt.Errorf("%s must be a boolean", config.OfflineNotificationDefaultOnKey)
+		}
+	}
+	if value, ok := cfg[config.OfflineNotificationDefaultGracePeriodKey]; ok {
+		n, err := metricRollupSettingInt(value)
+		if err != nil || n <= 0 {
+			return fmt.Errorf("%s must be a positive integer", config.OfflineNotificationDefaultGracePeriodKey)
+		}
+		cfg[config.OfflineNotificationDefaultGracePeriodKey] = n
+	}
+	return nil
+}
+
 func metricRollupSettingInt(value any) (int, error) {
 	maxInt := float64(^uint(0) >> 1)
 	switch value := value.(type) {
@@ -329,6 +349,8 @@ func metricRollupSettingInt(value any) (int, error) {
 		return int(value), nil
 	case string:
 		return strconv.Atoi(strings.TrimSpace(value))
+	case json.Number:
+		return strconv.Atoi(strings.TrimSpace(value.String()))
 	default:
 		return 0, fmt.Errorf("unsupported numeric type")
 	}
