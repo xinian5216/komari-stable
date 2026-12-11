@@ -100,7 +100,7 @@ func TestLegacyRemoteControlResultsAreAcknowledgedAndIgnored(t *testing.T) {
 			ID:      1,
 			Method:  method,
 			Params:  map[string]any{"unexpected": "payload"},
-		}, false)
+		}, false, "")
 		if response.Error != nil {
 			t.Fatalf("%s returned transport error: %+v", method, response.Error)
 		}

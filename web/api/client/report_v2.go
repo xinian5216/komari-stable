@@ -96,7 +96,7 @@ func toStringSlice(raw interface{}) []string {
 	}
 }
 
-func handleV2RPC(uuid string, req v2.Request, allowWait bool) v2.Response {
+func handleV2RPC(uuid string, req v2.Request, allowWait bool, fallbackIP string) v2.Response {
 	if req.JSONRPC != v2.Version {
 		return v2.Error(req.ID, -32600, "invalid jsonrpc version", nil)
 	}
@@ -119,7 +119,7 @@ func handleV2RPC(uuid string, req v2.Request, allowWait bool) v2.Response {
 		if err := bindV2Params(req.Params, &params); err != nil {
 			return v2.Error(req.ID, -32602, "invalid basic info params", err.Error())
 		}
-		if err := ingestBasicInfo(uuid, params.Info, ""); err != nil {
+		if err := ingestBasicInfo(uuid, params.Info, fallbackIP); err != nil {
 			return v2.Error(req.ID, -32000, "failed to save basic info", err.Error())
 		}
 		ingestReportedCapabilitiesFromBasicInfo(uuid, params.Info)
@@ -176,7 +176,7 @@ func UploadV2RPC(c *gin.Context) {
 		c.JSON(http.StatusUnauthorized, v2.Error(req.ID, -32001, "invalid token", nil))
 		return
 	}
-	resp := handleV2RPC(uuid, req, true)
+	resp := handleV2RPC(uuid, req, true, c.ClientIP())
 	status := http.StatusOK
 	if resp.Error != nil {
 		status = http.StatusBadRequest
@@ -230,7 +230,7 @@ func WebSocketV2RPC(c *gin.Context) {
 			conn.WriteJSON(v2.Error(nil, -32700, "parse error", err.Error()))
 			continue
 		}
-		resp := handleV2RPC(uuid, req, false)
+		resp := handleV2RPC(uuid, req, false, c.ClientIP())
 		if req.ID != nil {
 			if err := conn.WriteJSON(resp); err != nil {
 				logger.Errorf("client-api", "failed to write v2 rpc response: %v", err)
