@@ -2,10 +2,17 @@ package client
 
 import (
 	"net"
+	"time"
 
 	"github.com/komari-monitor/komari/database/clients"
 	"github.com/komari-monitor/komari/internal/config"
 	"github.com/komari-monitor/komari/utils/geoip"
+	logger "github.com/komari-monitor/komari/utils/log"
+)
+
+var (
+	geoIPRetryAttempts = 2
+	geoIPRetryDelay    = 300 * time.Millisecond
 )
 
 func getClientIPType(ip net.IP) int {
@@ -66,7 +73,7 @@ func appendClientRegionFromGeoIP(info map[string]interface{}) {
 		if ip == nil {
 			continue
 		}
-		record, _ := geoip.GetGeoInfo(ip)
+		record, _ := lookupGeoInfoWithRetry(ip)
 		if record == nil {
 			continue
 		}
@@ -77,4 +84,36 @@ func appendClientRegionFromGeoIP(info map[string]interface{}) {
 		info["region"] = region
 		return
 	}
+}
+
+func lookupGeoInfoWithRetry(ip net.IP) (*geoip.GeoInfo, error) {
+	provider := geoip.CurrentProvider
+	if provider == nil || provider.Name() == "EmptyProvider" {
+		return nil, nil
+	}
+
+	attempts := geoIPRetryAttempts
+	if attempts < 1 {
+		attempts = 1
+	}
+
+	var lastErr error
+	for attempt := 1; attempt <= attempts; attempt++ {
+		record, err := geoip.GetGeoInfo(ip)
+		if err == nil {
+			return record, nil
+		}
+		lastErr = err
+		logger.Warn("geoip", "failed to lookup client region",
+			"provider", provider.Name(),
+			"ip", ip.String(),
+			"attempt", attempt,
+			"max_attempts", attempts,
+			"error", err,
+		)
+		if attempt < attempts && geoIPRetryDelay > 0 {
+			time.Sleep(geoIPRetryDelay)
+		}
+	}
+	return nil, lastErr
 }
