@@ -12,12 +12,35 @@
 
 ---
 
-## Unreleased
+## 1.5.0-stable.15 — 已发布（2026-12-11）
 
 ### Fixed & Changed
 
+- **内嵌默认前端更新到 `komari-web-stable@v1.5.0-stable.9`**（`a1d78fc31fd406f35bab0a66aae34aa315e8b688`，不可变 tag）：
+  负载通知表格新增行内一键“默认开启”开关及添加/编辑弹窗复选框；离线通知页面新增“新加入服务器默认开启”与“新节点默认宽限期（秒）”全局配置卡片，并修复无既有关联行节点的单行编辑兜底；同步补全 5 份语言包（`komari-web-stable#44`）。
 - **随包首选主题及主题市场目录同步到 `komari-next-stable@v1.4.19-stable.10`**（`f3c93c15cb56cfeba9266d1caefc5a4530d5dc51`，不可变 tag，SHA-256 `daa186c2633dea90c21892f440f974e547f573f4c14095555e12d4a3d25012ff`）：
   同步更新 `bundled-themes.lock.json` 与 `theme-market/v1.json`。`v1.4.19-stable.10` 优化了首页延迟弹窗与图表过渡动画，消除 Tailwind v4 与 `tw-animate-css` 的位移冲突及背景深灰闪烁，增加按压预取、同步缓存与等高骨架屏过渡。
+- **GeoIP 稳定性修复**（`#50`）：
+  - 新节点首次或瞬态 GeoIP 查询失败时记录 `Warn` 日志并做短退避重试（最多 2 次），避免因单次 `ipinfo.io` 5 秒超时导致新探针需等待 5 分钟才补齐国家。
+  - v2 RPC（HTTP POST 与 WebSocket）统一向 `ingestBasicInfo` 传入 `c.ClientIP()` 作为 `fallbackIP`。
+  - `MaxMindGeoIPService.UpdateDatabase()` 修复异常路径互斥锁泄漏，改用 30 秒超时下载至同目录临时文件、通过 `maxminddb.Open` 校验有效性后再原子替换并重载。
+- **负载通知与离线通知新增「新加入服务器默认开启」**（`#51`）：
+  - `LoadNotification` 新增 `default_on` 字段（默认 `false`），`EditLoadNotification` 改为显式 `map` 更新零值，新建节点时自动关联所有 `default_on=true` 规则并重载调度器。
+  - 新增 `offline_notification_default_on`（默认 `false`）与 `offline_notification_default_grace_period`（默认 `180` 秒）配置，开启后新建节点自动启用离线通知。
+
+### Security
+
+- **Go 工具链与 `golang.org/x/net` 安全更新**（`#52`）：
+  Go 工具链由 `1.26.11` 升至 `1.26.12`，`golang.org/x/net` 由 `v0.60.0` 升至 `v0.64.0`（同步更新 `x/crypto@v0.60.0`、`x/sys@v0.50.0`、`x/text@v0.44.0`、`x/sync@v0.25.0`），关闭 5 项标准库及 2 项 `x/net`（`GO-2026-7051`、`GO-2026-7052`）可达漏洞（`govulncheck` 0 可达漏洞）。
+
+### Compatibility
+
+- `load_notifications` 仅通过 GORM `AutoMigrate` 增量新增 `default_on` 列（默认 `false`），不删除或修改已有列；`configs` 键值表按需新增两项默认关闭的配置键。存量节点与现有规则不受影响。
+- 无 Agent v2 协议、既有 API 破坏性变更或 Docker 部署方式变更；既有实例不会被自动覆盖，仅发布不可变 Docker 标签 `v1.5.0-stable.15`。
+
+### Upgrade & Rollback
+
+- 升级前备份 data 目录；裸机校验 `SHA256SUMS` 后替换二进制，Docker 改为 `ghcr.io/xinian5216/komari-stable:v1.5.0-stable.15` 重建容器。回滚仅需换回 `v1.5.0-stable.14` 二进制或不可变 Docker 标签（旧版二进制仍可兼容读取含增量列的 SQLite 主库，必要时亦可恢复升级前自动归档备份）。
 
 ## 1.5.0-stable.14 — 已发布（2026-12-10）
 
