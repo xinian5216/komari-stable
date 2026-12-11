@@ -57,5 +57,6 @@ DSN 细节：主库 DSN 由 `dbcore.buildSQLiteDSN()` 组装（`_busy_timeout`�
 
 - 时间统一 UTC（`internal/migrations/timestamp.go` 负责旧数据转换）。
 - `1.5.0-fix1` 起不再创建 `TrafficReportNotification` 表（**不删**已有表）。
+- `LoadNotification.default_on`（默认 `false`）及 `configs` 中的 `offline_notification_default_on` / `offline_notification_default_grace_period` 仅控制新建节点的默认通知绑定，存量节点不受影响。
 - 指标库"维护"动作（VACUUM / 清理）在 `internal/metricstore/maintenance.go` 与
   `pkg/metric/maintenance.go`，属重 IO 操作，改动需评估大库表现。

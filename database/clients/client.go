@@ -5,15 +5,34 @@ import (
 	"fmt"
 	logger "github.com/komari-monitor/komari/utils/log"
 	"math"
+	"sync"
 	"time"
 
 	"github.com/komari-monitor/komari/database/dbcore"
 	"github.com/komari-monitor/komari/database/models"
 	"github.com/komari-monitor/komari/database/tasks"
+	"github.com/komari-monitor/komari/internal/config"
 	"github.com/komari-monitor/komari/utils"
 
 	"github.com/google/uuid"
+	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
+
+const defaultOfflineNotificationGracePeriod = 180
+
+var (
+	loadNotificationReloadMu   sync.RWMutex
+	loadNotificationReloadHook func() error
+)
+
+// RegisterLoadNotificationReloadHook registers a callback invoked after default-on
+// load notifications are updated for a newly created client.
+func RegisterLoadNotificationReloadHook(fn func() error) {
+	loadNotificationReloadMu.Lock()
+	loadNotificationReloadHook = fn
+	loadNotificationReloadMu.Unlock()
+}
 
 func DeleteClient(clientUuid string) error {
 	db := dbcore.GetDBInstance()
@@ -139,9 +158,7 @@ func CreateClient() (clientUUID, token string, err error) {
 	if err != nil {
 		return "", "", err
 	}
-	if err := tasks.AddDefaultOnClientUUID(clientUUID); err != nil {
-		logger.ErrorArgs("clients", "Failed to apply default-on ping tasks to new client:", err)
-	}
+	applyDefaultOnForNewClient(db, clientUUID)
 	return clientUUID, token, nil
 }
 
@@ -164,10 +181,91 @@ func CreateClientWithName(name string) (clientUUID, token string, err error) {
 	if err != nil {
 		return "", "", err
 	}
+	applyDefaultOnForNewClient(db, clientUUID)
+	return clientUUID, token, nil
+}
+
+func applyDefaultOnForNewClient(db *gorm.DB, clientUUID string) {
 	if err := tasks.AddDefaultOnClientUUID(clientUUID); err != nil {
 		logger.ErrorArgs("clients", "Failed to apply default-on ping tasks to new client:", err)
 	}
-	return clientUUID, token, nil
+	if err := applyDefaultOnLoadNotifications(db, clientUUID); err != nil {
+		logger.ErrorArgs("clients", "Failed to apply default-on load notifications to new client:", err)
+	}
+	if err := applyDefaultOnOfflineNotification(db, clientUUID); err != nil {
+		logger.ErrorArgs("clients", "Failed to apply default-on offline notification to new client:", err)
+	}
+}
+
+func applyDefaultOnLoadNotifications(db *gorm.DB, clientUUID string) error {
+	if clientUUID == "" {
+		return nil
+	}
+	var rules []models.LoadNotification
+	if err := db.Where("default_on = ?", true).Find(&rules).Error; err != nil {
+		return err
+	}
+	if len(rules) == 0 {
+		return nil
+	}
+	changed := false
+	for _, rule := range rules {
+		exists := false
+		for _, c := range rule.Clients {
+			if c == clientUUID {
+				exists = true
+				break
+			}
+		}
+		if exists {
+			continue
+		}
+		next := append(models.StringArray{}, rule.Clients...)
+		next = append(next, clientUUID)
+		if err := db.Model(&models.LoadNotification{}).Where("id = ?", rule.Id).Update("clients", next).Error; err != nil {
+			return err
+		}
+		changed = true
+	}
+	if !changed {
+		return nil
+	}
+	loadNotificationReloadMu.RLock()
+	hook := loadNotificationReloadHook
+	loadNotificationReloadMu.RUnlock()
+	if hook != nil {
+		return hook()
+	}
+	return nil
+}
+
+func applyDefaultOnOfflineNotification(db *gorm.DB, clientUUID string) error {
+	if clientUUID == "" {
+		return nil
+	}
+	enabled, err := config.GetAs[bool](config.OfflineNotificationDefaultOnKey, false)
+	if err != nil {
+		return err
+	}
+	if !enabled {
+		return nil
+	}
+	gracePeriod, err := config.GetAs[int](config.OfflineNotificationDefaultGracePeriodKey, defaultOfflineNotificationGracePeriod)
+	if err != nil || gracePeriod <= 0 {
+		gracePeriod = defaultOfflineNotificationGracePeriod
+	}
+	noti := models.OfflineNotification{
+		Client:      clientUUID,
+		Enable:      true,
+		GracePeriod: gracePeriod,
+	}
+	return db.Model(&models.OfflineNotification{}).
+		Clauses(clause.OnConflict{
+			Columns:   []clause.Column{{Name: "client"}},
+			DoNothing: true,
+		}).
+		Select("client", "enable", "grace_period").
+		Create(&noti).Error
 }
 
 /*

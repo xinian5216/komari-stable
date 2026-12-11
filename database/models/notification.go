@@ -17,6 +17,7 @@ type LoadNotification struct {
 	Id           uint        `json:"id,omitempty" gorm:"primaryKey;autoIncrement"`
 	Name         string      `json:"name" gorm:"type:varchar(255)"`
 	Clients      StringArray `json:"clients" gorm:"type:longtext"`
+	DefaultOn    bool        `json:"default_on" gorm:"not null;default:false"`                   // 新加入的服务器是否自动开启此负载通知；现有服务器不受影响
 	Metric       string      `json:"metric" gorm:"type:varchar(50);not null;default:'cpu'"`     // 监控指标，如 cpu, ram, load
 	Threshold    float32     `json:"threshold" gorm:"type:decimal(5,2);not null;default:80.00"` // 阈值百分比
 	Ratio        float32     `json:"ratio" gorm:"type:decimal(5,2);not null;default:0.80"`      // 达标时间比
