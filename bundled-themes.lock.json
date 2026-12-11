@@ -5,8 +5,8 @@
     "embedded_default_frontend": {
       "role": "embedded core frontend: admin panel, recovery/restricted pages and the fallback theme",
       "repository": "xinian5216/komari-web-stable",
-      "tag": "v1.5.0-stable.8",
-      "commit": "3649f44fd9b9b0132534d200e000953d944c8787",
+      "tag": "v1.5.0-stable.9",
+      "commit": "a1d78fc31fd406f35bab0a66aae34aa315e8b688",
       "build": {
         "node_version": "22",
         "install": "npm ci",
