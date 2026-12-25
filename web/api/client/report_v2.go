@@ -106,7 +106,9 @@ func handleV2RPC(uuid string, req v2.Request, allowWait bool, fallbackIP string)
 		if err := bindV2Params(req.Params, &params); err != nil {
 			return v2.Error(req.ID, -32602, "invalid report params", err.Error())
 		}
-		if err := ingestReport(uuid, params.Report, true); err != nil {
+		// allowWait is true only for HTTP POST (UploadV2RPC) and false for WebSocket
+		// (WebSocketV2RPC); WebSocket sessions manage online presence directly.
+		if err := ingestReport(uuid, params.Report, allowWait); err != nil {
 			return v2.Error(req.ID, -32000, "failed to save report", err.Error())
 		}
 		ingestReportedCapabilities(uuid, params.Report.Capabilities, params.Report.PrivilegeLevel)
@@ -143,7 +145,9 @@ func handleV2RPC(uuid string, req v2.Request, allowWait bool, fallbackIP string)
 		if err := bindV2Params(req.Params, &params); err != nil {
 			return v2.Error(req.ID, -32602, "invalid pull params", err.Error())
 		}
-		refreshPostPresence(uuid)
+		if allowWait {
+			refreshPostPresence(uuid)
+		}
 		agent_runtime.MarkV2Client(uuid)
 		// The POST fallback is the only place an agent reports capabilities in
 		// that mode; the WebSocket mode reports them through agent.basicInfo.
@@ -205,6 +209,7 @@ func WebSocketV2RPC(c *gin.Context) {
 		go oldConn.Close()
 	}
 	agent_runtime.SetConnectedClients(uuid, conn)
+	clearPostPresence(uuid)
 	agent_runtime.MarkV2Client(uuid)
 	go notifierOnline(uuid, conn.ID)
 	defer func() {
