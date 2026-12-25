@@ -12,6 +12,23 @@
 
 ---
 
+## 1.5.0-stable.16 — 已发布（2026-12-25）
+
+### Fixed & Changed
+
+- **修复 WebSocket v2 上报误刷 POST 在线态定时器问题**（`#56`）：
+  - `handleV2RPC` 在处理 `agent.report` 时改为按真实传输方式传递 `markPresence`（仅 HTTP POST 传 `true`，WebSocket 传 `false`），与 `ingestReport` 既有契约保持一致；`agent.pull` 同步按 `allowWait` 保护 `refreshPostPresence`。
+  - `WebSocketV2RPC` 在节点重新建立 WebSocket 会话时调用 `clearPostPresence(uuid)` 立即清理残留的 35s POST fallback 在线定时器，消除动态 IP 断线重连场景下的面板离线滞后及 `notifier` `connectionID` 覆盖竞态。
+  - 补充 `web/api/client/report_v2_presence_test.go` 单测覆盖 WS 与 HTTP POST 在线态区分及定时器清理。
+
+### Compatibility
+
+- 无数据库 Schema、Agent v2 线协议、既有 API 或 Docker 部署方式变更；既有实例不会被自动覆盖，仅发布不可变 Docker 标签 `v1.5.0-stable.16`。
+
+### Upgrade & Rollback
+
+- 升级前备份 data 目录；裸机校验 `SHA256SUMS` 后替换二进制，Docker 改为 `ghcr.io/xinian5216/komari-stable:v1.5.0-stable.16` 重建容器。回滚仅需换回 `v1.5.0-stable.15` 二进制或不可变 Docker 标签。
+
 ## 1.5.0-stable.15 — 已发布（2026-12-11）
 
 ### Fixed & Changed
