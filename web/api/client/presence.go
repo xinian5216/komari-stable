@@ -67,3 +67,20 @@ func postPresenceExpired(uuid string, connID int64, gen uint64) {
 	agent_runtime.SetPresence(uuid, connID, false)
 	notifier.OfflineNotification(uuid, connID)
 }
+
+// clearPostPresence removes any lingering HTTP POST fallback presence timer
+// when the client re-establishes a WebSocket session.
+func clearPostPresence(uuid string) {
+	postPresenceMu.Lock()
+	entry, exists := postPresenceStates[uuid]
+	if exists {
+		entry.generation++
+		entry.timer.Stop()
+		delete(postPresenceStates, uuid)
+	}
+	postPresenceMu.Unlock()
+
+	if exists {
+		agent_runtime.SetPresence(uuid, entry.connID, false)
+	}
+}
