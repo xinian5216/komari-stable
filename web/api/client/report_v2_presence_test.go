@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/komari-monitor/komari/cmd/flags"
+	"github.com/komari-monitor/komari/database/dbcore"
 	"github.com/komari-monitor/komari/internal/config"
 	"github.com/komari-monitor/komari/internal/metricstore"
 	v2 "github.com/komari-monitor/komari/protocol/v2"
@@ -24,6 +25,7 @@ func isOnlineUUID(uuid string) bool {
 func TestHandleV2RPCReportPresenceMatchesTransport(t *testing.T) {
 	flags.DatabaseType = "sqlite"
 	flags.DatabaseFile = "file:v2_basic_info_geoip?mode=memory&cache=shared"
+	_ = dbcore.GetDBInstance()
 
 	if err := config.SetMany(map[string]any{
 		metricstore.MetricDBDriverKey: "sqlite",
